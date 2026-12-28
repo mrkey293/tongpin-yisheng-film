@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b11">
+<title>同频异声 · 75 秒宣传片</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f8efdd;background:radial-gradient(ellipse at 0 44%,#162337,transparent 50%),radial-gradient(ellipse at 100% 56%,#291813,transparent 46%),#090b11;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:22px 0;gap:clamp(20px,4vh,40px)}
+header,footer{text-align:center}
+.logo{display:flex;justify-content:center;margin-bottom:11px}
+.logo i{width:24px;height:24px;border-radius:50%;border:1.4px solid #9fbce4}.logo i+i{margin-left:-8px;border-color:#fa7950}
+header,footer{font-size:12px;letter-spacing:3px}
+h1{font:900 clamp(38px,10vw,66px)/1.24 "Songti SC","Noto Serif SC",serif;letter-spacing:.13em;padding-left:.13em;margin:10px 0 0}
+figure{margin:0;width:min(100%,1080px,110vh);position:relative;aspect-ratio:16/9;background:#090b11;overflow:hidden;box-shadow:0 15px 62px #0007}
+video{width:100%;height:100%;display:block;object-fit:contain;background:black}
+button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:inherit;background:linear-gradient(105deg,#101c2d,#080a11 50%,#281711);font:600 15px Arial,sans-serif;padding:0}
+svg{width:100%;height:100%;position:absolute;inset:0}
+button b{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(60px,10vw,90px);aspect-ratio:1;border:1px solid #fff5;border-radius:50%;background:#f8efdd;box-shadow:0 0 0 8px #ffffff10}
+button b:after{content:'';margin-left:7%;border-left:19px solid #131722;border-top:12px solid transparent;border-bottom:12px solid transparent}
+button span{position:absolute;left:0;right:0;top:calc(50% + clamp(51px,10vw,84px));letter-spacing:2px;text-shadow:0 1px 4px #06080e}
+footer{color:#ccc6bb;letter-spacing:1.6px;line-height:1.9}
+a{color:#ffac8c}
+@media(orientation:landscape) and (max-height:600px){main{padding:0;gap:0}main:not(.failed) header,main:not(.failed) footer{display:none}figure{width:100%;height:100vh;height:100svh}}
+</style>
+<main>
+<header><div class="logo"><i></i><i></i></div>RHYTHM &amp; BLUES<h1>同频异声</h1></header>
+<figure>
+<video playsinline webkit-playsinline controls preload="metadata" src="film.mp4" aria-label="同频异声宣传片"></video>
+<button type="button" aria-label="播放同频异声宣传片"><svg aria-hidden="true" viewBox="0 0 640 360" preserveAspectRatio="none"></svg><b></b><span>播放宣传片</span></button>
+</figure>
+<footer>美国篇　·　中国篇　 /　01:15</footer>
+</main>
+<script>
+const v=document.querySelector('video'),btn=document.querySelector('button'),art=document.querySelector('svg'),info=document.querySelector('footer')
+for(const side of [0,1])for(let i=0;i<32;i++){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path'),t=i/31
+ p.setAttribute('d','M-8 '+(122+102*t)+' C106 '+(38+190*t)+' 112 '+(346-70*t)+' 196 '+(202-82*t)+' C248 '+(65+65*t)+' 258 180 320 180')
+ if(side)p.setAttribute('transform','translate(640 360) rotate(180)')
+ p.setAttribute('stroke',side?'#ff8056':'#a0bde7')
+ p.setAttribute('fill','none');p.setAttribute('opacity',.28+.6*t);art.append(p)
+}
+function failed(){
+ document.querySelector('main').classList.add('failed')
+ info.innerHTML='加载未完成，<a href="film.mp4">直接打开视频</a>'
+ btn.hidden=false
+}
+btn.onclick=()=>{if(v.error)v.load();btn.hidden=true;v.play().catch(failed)}
+v.onplaying=()=>{btn.hidden=true;document.querySelector('main').classList.remove('failed');info.textContent='美国篇　·　中国篇　 /　01:15'}
+v.onended=()=>{if(!document.fullscreenElement){btn.hidden=false;btn.querySelector('span').textContent='再看一次'}}
+v.onerror=failed
+if(v.error)failed()
+</script></html>
